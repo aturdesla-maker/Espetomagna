@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt">
+<link rel="stylesheet" href="styles.css">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espetinho da Magna</title>
+
+</head>
+<body>
+
+<!-- Área da logo adicionada aqui -->
+<div class="logo-container">
+    <img src="logo.png" alt="Logo Espetinho da Magna" class="logo" onerror="this.style.display='none'">
+</div>
+
+<div class="topoSistema" id="dataHoje"></div>
+
+<div class="totalDiaBox">
+    Total do Dia: R$ <span id="valorDia">0</span>
+    <div class="info" onclick="mostrarDetalhes()">?</div>
+</div>
+
+<div class="mesas" id="mesas"></div>
+
+<div class="painel" id="painel">
+    <div class="topoMesa">
+        <span id="tituloMesa"></span>
+        <button onclick="fechar()">Fechar</button>
+    </div>
+
+    <div class="pessoas" id="pessoas"></div>
+
+<div class="secoes">
+
+    <!-- ESPETINHOS -->
+    <div class="secao">
+        <h3>🍢 Espetinhos</h3>
+
+        <div class="item" onclick="addItem('Boi',12)">Boi - 12</div>
+        <div class="item" onclick="addItem('Frango',10)">Frango - 10</div>
+        <div class="item" onclick="addItem('Coração',10)">Coração - 10</div>
+        <div class="item" onclick="addItem('Asinha',10)">Asinha - 10</div>
+        <div class="item" onclick="addItem('Coxinha',10)">Coxinha - 10</div>
+        <div class="item" onclick="addItem('Queijo',10)">Queijo - 10</div>
+        <div class="item" onclick="addItem('Medalhão de Frango',14)">Medalhão de Frango - 14</div>
+        <div class="item" onclick="addItem('Medalhão de Boi',14)">Medalhão de Boi - 14</div>
+
+        <div class="item" onclick="addItem('Cupim',12)">Cupim - 12</div>
+        <div class="item" onclick="addItem('Costela de Porco',12)">Costela de Porco - 12</div>
+        <div class="item" onclick="addItem('Coração',10)">Coração - 10</div>
+        <div class="item" onclick="addItem('Toscana',10)">Toscana - 10</div>
+        <div class="item" onclick="addItem('Kafta',10)">Kafta - 10</div>
+        <div class="item" onclick="addItem('Kafta Apimentada',10)">Kafta Apimentada - 10</div>
+        <div class="item" onclick="addItem('Filé com Queijo',12)">Filé com Queijo - 12</div>
+    </div>
+
+
+    <!-- PORÇÕES ADICIONAIS -->
+    <div class="secao">
+        <h3>🍟 Porções Adicionais</h3>
+
+        <div class="item" onclick="addItem('Pão de Alho',8)">Pão de Alho - 8</div>
+        <div class="item" onclick="addItem('Pão de Alho com Queijo',10)">Pão de Alho com Queijo - 10</div>
+        <div class="item" onclick="addItem('Filé com Queijo (Porção)',12)">Filé com Queijo - 12</div>
+        <div class="item" onclick="addItem('Batata Frita',15)">Porção de Batata Frita - 15</div>
+        <div class="item" onclick="addItem('Batata com Carne de Sol',25)">Batata Frita c/ Carne de Sol - 25</div>
+        <div class="item" onclick="addItem('Codorna',15)">Codorna - 15</div>
+    </div>
+
+
+    <!-- CALDINHOS -->
+    <div class="secao">
+        <h3>🥣 Caldinhos</h3>
+
+        <div class="item" onclick="addItem('Caldinho de Camarão',12)">Caldinho de Camarão - 12</div>
+        <div class="item" onclick="addItem('Caldinho de Sururu',12)">Caldinho de Sururu - 12</div>
+        <div class="item" onclick="addItem('Caldinho de Quenga',10)">Caldinho de Quenga - 10</div>
+        <div class="item" onclick="addItem('Caldinho de Feijão',9)">Caldinho de Feijão - 9</div>
+        <div class="item" onclick="addItem('Caldinho de Mocotó',10)">Caldinho de Mocotó - 10</div>
+    </div>
+
+
+    <!-- CERVEJAS 600ML -->
+    <div class="secao">
+        <h3>🍺 Cervejas 600ML</h3>
+
+        <div class="item" onclick="addItem('Stella Artois 600ml',0)">Stella Artois - 0</div>
+        <div class="item" onclick="addItem('Budweiser 600ml',0)">Budweiser - 0</div>
+        <div class="item" onclick="addItem('Brahma Chopp 600ml',0)">Brahma Chopp - 0</div>
+        <div class="item" onclick="addItem('Heineken 600ml',18)">Heineken - 18</div>
+        <div class="item" onclick="addItem('Amstel 600ml',12)">Amstel - 12</div>
+        <div class="item" onclick="addItem('Itaipava 600ml',10)">Itaipava - 10</div>
+        <div class="item" onclick="addItem('Devassa 600ml',0)">Devassa - 0</div>
+        <div class="item" onclick="addItem('Schin 600ml',0)">Schin - 0</div>
+        <div class="item" onclick="addItem('Skol 600ml',0)">Skol - 0</div>
+    </div>
+
+
+    <!-- CERVEJAS LONG NECK -->
+    <div class="secao">
+        <h3>🍻 Cervejas Long Neck</h3>
+
+        <div class="item" onclick="addItem('Stella Long Neck',0)">Stella Artois - 0</div>
+        <div class="item" onclick="addItem('Budweiser Long Neck',0)">Budweiser - 0</div>
+        <div class="item" onclick="addItem('Heineken Long Neck',10)">Heineken - 10</div>
+    </div>
+
+
+    <!-- DRINKS -->
+    <div class="secao">
+        <h3>🍹 Drinks Prontos</h3>
+
+        <div class="item" onclick="addItem('Caipirosca',0)">Caipirosca - 0</div>
+        <div class="item" onclick="addItem('Copão',0)">Copão - 0</div>
+        <div class="item" onclick="addItem('Caipirinha',0)">Caipirinha - 0</div>
+    </div>
+
+
+    <!-- NÃO ALCOÓLICAS -->
+    <div class="secao">
+        <h3>🥤 Bebidas Não Alcoólicas</h3>
+
+        <div class="item" onclick="addItem('Guaraná Lata',5)">Guaraná Antarctica (Lata) - 5</div>
+        <div class="item" onclick="addItem('Guaraná Zero Lata',5)">Guaraná Antarctica Zero (Lata) - 5</div>
+        <div class="item" onclick="addItem('Pepsi Lata',5)">Pepsi (Lata) - 5</div>
+        <div class="item" onclick="addItem('Pepsi Black Lata',5)">Pepsi Black (Lata) - 5</div>
+        <div class="item" onclick="addItem('Coca Lata',5)">Coca-Cola (Lata) - 5</div>
+        <div class="item" onclick="addItem('H2O 500ml',8)">H2O (500ml) - 8</div>
+        <div class="item" onclick="addItem('Guaraná 1L',10)">Guaraná Antarctica (1L) - 10</div>
+        <div class="item" onclick="addItem('Coca 1L',10)">Coca-Cola (1L) - 10</div>
+        <div class="item" onclick="addItem('Suco Del Valle',5)">Suco Del Valle - 5</div>
+    </div>
+
+</div>
+
+    <div class="lista" id="lista"></div>
+    <div class="totalMesa" id="totalMesa"></div>
+
+    <button class="fecharMesaBtn" onclick="fecharMesa()">Fechar Mesa</button>
+</div>
+
+<script>
+let mesas={}
+let mesaAtual=null
+let pessoaAtual=null
+let totalDia=0
+let relatorio={}
+
+function formatarData(){
+    let d=new Date()
+    let dia=String(d.getDate()).padStart(2,'0')
+    let mes=String(d.getMonth()+1).padStart(2,'0')
+    let ano=String(d.getFullYear()).slice(-2)
+    document.getElementById("dataHoje").innerText=`${dia}/${mes}/${ano}`
+}
+
+function criarMesas(){
+    const div=document.getElementById("mesas")
+    const layout=[7,8,9,10,11,12,1,null,2,3,4,5,6]
+
+    layout.forEach(num=>{
+        if(num===null){
+            let vazio=document.createElement("div")
+            div.appendChild(vazio)
+            return
+        }
+        mesas[num]={pessoas:[]}
+        let m=document.createElement("div")
+        m.className="mesa"
+        m.innerText=num
+        m.onclick=()=>abrirMesa(num)
+        m.id="mesa"+num
+        div.appendChild(m)
+    })
+}
+
+function abrirMesa(num){
+    mesaAtual=num
+    pessoaAtual=null
+    document.getElementById("tituloMesa").innerText="Mesa "+num
+    atualizarPessoas()
+    atualizarLista()
+    document.getElementById("painel").classList.add("ativo")
+}
+
+function fechar(){
+    document.getElementById("painel").classList.remove("ativo")
+}
+
+function atualizarPessoas(){
+    const div=document.getElementById("pessoas")
+    div.innerHTML=""
+
+    if(!mesas[mesaAtual].pessoas) mesas[mesaAtual].pessoas = []
+
+    mesas[mesaAtual].pessoas.forEach((p,i)=>{
+        let btn=document.createElement("div")
+        btn.className="pessoaBtn"+(i===pessoaAtual?" pessoaAtiva":"")
+        btn.innerHTML=`${p.nome} ${i===pessoaAtual?'<span class="lapis">✏️</span>':''}`
+        btn.onclick=()=>{
+            pessoaAtual=i
+            atualizarPessoas()
+        }
+        btn.ondblclick=()=>{
+            let novo=prompt("Novo nome:")
+            if(novo) p.nome=novo
+            atualizarPessoas()
+        }
+        div.appendChild(btn)
+    })
+
+    let add=document.createElement("div")
+    add.className="pessoaBtn"
+    add.innerText="+"
+    add.onclick=()=>{
+        mesas[mesaAtual].pessoas.push({nome:"Pessoa "+(mesas[mesaAtual].pessoas.length+1),itens:[],total:0})
+        atualizarPessoas()
+    }
+    div.appendChild(add)
+}
+
+function addItem(nome,valor){
+    if(pessoaAtual===null){
+        alert("Selecione uma pessoa")
+        return
+    }
+
+    let p=mesas[mesaAtual].pessoas[pessoaAtual]
+    if(!p.itens) p.itens = []
+    if(!p.total) p.total = 0
+    
+    p.itens.push({nome,valor})
+    p.total+=valor
+
+    if(!relatorio[nome]) relatorio[nome]=0
+    relatorio[nome]++
+
+    atualizarLista()
+    document.getElementById("mesa"+mesaAtual).classList.add("ocupada")
+}
+
+function atualizarLista(){
+    const div=document.getElementById("lista")
+    div.innerHTML=""
+    let totalMesa=0
+
+    if(mesas[mesaAtual] && mesas[mesaAtual].pessoas) {
+        mesas[mesaAtual].pessoas.forEach((p)=>{
+            if(p.itens && p.itens.length>0){
+                div.innerHTML+=`<b>${p.nome}</b><br>`
+                p.itens.forEach(it=>{
+                    div.innerHTML+=it.nome + " - R$ " + it.valor + "<br>"
+                })
+                div.innerHTML+="<b>Total: R$ " + p.total + "</b><br><br>"
+                totalMesa+=p.total
+            }
+        })
+    }
+
+    document.getElementById("totalMesa").innerText="Total Mesa: R$ "+totalMesa
+}
+
+function fecharMesa(){
+    let totalMesa=0
+    if(mesas[mesaAtual] && mesas[mesaAtual].pessoas) {
+        mesas[mesaAtual].pessoas.forEach(p=> {
+            if(p.total) totalMesa+=p.total
+        })
+    }
+    totalDia+=totalMesa
+    document.getElementById("valorDia").innerText=totalDia.toFixed(2)
+
+    mesas[mesaAtual]={pessoas:[]}
+    document.getElementById("mesa"+mesaAtual).classList.remove("ocupada")
+
+    fechar()
+}
+
+function mostrarDetalhes(){
+    let texto="=== ITENS VENDIDOS ===\n"
+    for(let item in relatorio){
+        texto+=`${item}: ${relatorio[item]} unidade(s)\n`
+    }
+    alert(texto || "Nada vendido ainda.")
+}
+
+formatarData()
+criarMesas()
+</script>
+
+</body>
+</html>
